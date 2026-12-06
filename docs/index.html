@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UCMIROR – Mirror a monitor or game window to a capture card (HDR to SDR) | Free Windows app</title>
+<meta name="description" content="UCMIROR (Universal Capture Mirror) is a free, open-source Windows app for dual-PC streaming. It mirrors a monitor or a single game window to an HDMI capture card, tone maps HDR to SDR, keeps the mouse off the capture display and sends the game's own audio to the card.">
+<meta name="keywords" content="capture card mirror, dual PC streaming, mirror monitor to capture card, HDR to SDR capture card, game window capture, OBS fullscreen projector alternative, capture card game audio, Windows screen mirror">
+<meta name="author" content="Redrix">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://redrixttv.github.io/UCMIROR/">
+<link rel="icon" type="image/png" href="icon.png">
+<meta name="theme-color" content="#202020">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UCMIROR">
+<meta property="og:title" content="UCMIROR – Mirror your game to a capture card, with HDR to SDR">
+<meta property="og:description" content="Free Windows tray app for dual-PC streaming: mirror a monitor or game window to an HDMI capture card, with HDR to SDR tone mapping and the game's own audio.">
+<meta property="og:url" content="https://redrixttv.github.io/UCMIROR/">
+<meta property="og:image" content="https://redrixttv.github.io/UCMIROR/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="UCMIROR – Universal Capture Mirror">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UCMIROR – Mirror your game to a capture card, with HDR to SDR">
+<meta name="twitter:description" content="Free Windows tray app for dual-PC streaming: mirror a monitor or game window to an HDMI capture card, with HDR to SDR tone mapping and the game's own audio.">
+<meta name="twitter:image" content="https://redrixttv.github.io/UCMIROR/social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "UCMIROR",
+  "alternateName": ["Universal Capture Mirror", "Redrix Mirror"],
+  "description": "Mirrors a monitor or a single game window to an HDMI capture card on Windows, with HDR to SDR tone mapping, the mouse kept off the capture display, and the game's own audio forwarded to the card.",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Screen mirroring and capture",
+  "operatingSystem": "Windows 10, Windows 11",
+  "url": "https://redrixttv.github.io/UCMIROR/",
+  "downloadUrl": "https://github.com/RedrixTTV/UCMIROR/releases/latest",
+  "installUrl": "https://github.com/RedrixTTV/UCMIROR/releases/latest",
+  "softwareHelp": "https://github.com/RedrixTTV/UCMIROR/blob/main/docs/GUIDE.md",
+  "codeRepository": "https://github.com/RedrixTTV/UCMIROR",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "screenshot": "https://redrixttv.github.io/UCMIROR/images/source.png",
+  "image": "https://redrixttv.github.io/UCMIROR/social-preview.png",
+  "author": { "@type": "Person", "name": "Redrix", "url": "https://github.com/RedrixTTV" },
+  "featureList": [
+    "Mirror a whole monitor or a single window to a capture card",
+    "HDR to SDR tone mapping (BT.2390, Reinhard, Hable, ACES)",
+    "Forward one application's audio to the capture card's HDMI audio",
+    "Keep the mouse off the capture card's display",
+    "Render on integrated graphics to keep load off the game's GPU",
+    "Capture limits and partial redraw for low GPU and CPU use"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How do I mirror my game to a capture card for dual-PC streaming?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Install UCMIROR on the gaming PC, set the capture card's display to 1920x1080 at 60 Hz, pick your game window (or monitor) as the source and the capture card as the target, then press Start mirroring. The streaming PC sees the mirrored picture through the capture card." } },
+    { "@type": "Question", "name": "Why does my HDR game look grey or washed out on the capture card?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Capture cards take SDR, so an HDR picture sent as-is looks grey and washed out. UCMIROR tone maps HDR to SDR on the GPU (BT.2390 by default), with a Paper white control for brightness." } },
+    { "@type": "Question", "name": "How do I get game audio to the capture card without Listen to this device?",
+      "acceptedAnswer": { "@type": "Answer", "text": "UCMIROR captures one application's audio inside Windows (per-process loopback) and plays it to the capture card's HDMI audio device, while the game keeps playing to your speakers. Nothing goes through your DAC." } },
+    { "@type": "Question", "name": "Is UCMIROR an alternative to the OBS Fullscreen Projector?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. It needs no OBS on the gaming PC, mirrors just the game window if you like, keeps the mouse out of the capture card's display and runs from the system tray." } },
+    { "@type": "Question", "name": "Is UCMIROR safe with anti-cheat?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It uses documented Windows capture APIs (Desktop Duplication, Windows.Graphics.Capture and per-application audio loopback) and never injects into a game, hooks it or reads its memory." } },
+    { "@type": "Question", "name": "Is UCMIROR free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free and open source under the MIT licence, and sends nothing over the network." } }
+  ]
+}
+</script>
+
+<style>
+  :root { --bg:#202020; --rail:#1b1b1b; --card:#2b2b2b; --border:#3c3c3c; --text:#fff; --dim:#c9c9c9; --faint:#8f8f8f; --accent:#4cc2ff; --on:#0b0b0b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { background: var(--rail); border-bottom: 1px solid var(--border); }
+  nav { display: flex; align-items: center; gap: 20px; height: 60px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); text-decoration: none; font-size: 18px; }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links { margin-left: auto; display: flex; gap: 18px; font-size: 15px; }
+  nav .links a { color: var(--dim); text-decoration: none; }
+  nav .links a:hover { color: var(--text); }
+  .hero { padding: 56px 0 24px; }
+  h1 { font-size: 40px; line-height: 1.2; margin: 0 0 14px; font-weight: 600; }
+  h1 small { display: block; font-size: 18px; color: var(--faint); font-weight: 400; margin-top: 8px; }
+  .lead { font-size: 19px; color: var(--dim); max-width: 760px; margin: 0 0 26px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; border: 1px solid var(--border); color: var(--text); background: var(--card); }
+  .btn.primary { background: var(--accent); color: var(--on); border-color: var(--accent); }
+  .btn.coffee:hover { border-color: #ffdd00; }
+  .shot { margin: 36px 0 8px; border-radius: 10px; border: 1px solid var(--border); width: 100%; height: auto; display: block; }
+  .caption { color: var(--faint); font-size: 13px; text-align: center; margin-bottom: 40px; }
+  h2 { font-size: 26px; margin: 48px 0 16px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--dim); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 15px; }
+  th { color: var(--dim); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  ol { color: var(--dim); padding-left: 22px; }
+  ol li { margin-bottom: 6px; }
+  details { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--dim); margin: 10px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 56px; padding: 24px 0 40px; color: var(--faint); font-size: 14px; }
+  @media (max-width: 640px) { h1 { font-size: 30px; } nav .links { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28">UCMIROR</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#setup">Setup</a>
+      <a href="#faq">FAQ</a>
+      <a href="GUIDE.html">Guide</a>
+      <a href="https://github.com/RedrixTTV/UCMIROR">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Mirror your game to a capture card, with proper HDR to SDR
+      <small>UCMIROR – Universal Capture Mirror · free and open source for Windows 10 and 11</small></h1>
+    <p class="lead">A lightweight Windows tray app for <strong>dual-PC streaming</strong>. It mirrors a monitor, or just your game window, to an HDMI capture card, tone maps <strong>HDR to SDR</strong> so the stream isn't grey and washed out, keeps your mouse off the capture display, and sends the <strong>game's own audio</strong> to the card.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/RedrixTTV/UCMIROR/releases/latest">Download for Windows</a>
+      <a class="btn" href="GUIDE.html">Read the guide</a>
+      <a class="btn coffee" href="https://buymeacoffee.com/redrixgt">Buy me a coffee</a>
+    </div>
+    <img class="shot" src="images/source.png" width="1080" height="760" alt="UCMIROR settings: mirroring a game window to a capture card">
+    <div class="caption">The settings window. It follows your Windows light or dark mode and accent colour.</div>
+  </section>
+
+  <section id="why">
+    <h2>Why not just duplicate the display?</h2>
+    <table>
+      <tr><th>The usual way</th><th>Its catch</th><th>UCMIROR</th></tr>
+      <tr><td>Duplicate displays in Windows</td><td>Both displays share one mode; an HDR game arrives grey and washed out</td><td>Tone maps HDR to SDR and renders at the card's own 1920 × 1080</td></tr>
+      <tr><td>OBS Fullscreen Projector</td><td>Needs OBS on the gaming PC; the mouse wanders onto the capture display</td><td>No OBS needed; the mouse is kept off that display</td></tr>
+      <tr><td>Windows "Listen to this device"</td><td>Game audio goes out through your DAC and back in again</td><td>Takes the game's own audio inside Windows, before any hardware</td></tr>
+    </table>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card"><h3>Monitor or game window</h3><p>Mirror a whole screen, or one window so alt-tab never shows your desktop on stream.</p></div>
+      <div class="card"><h3>HDR to SDR tone mapping</h3><p>BT.2390, Reinhard, Hable or ACES on the GPU, with live paper white, exposure and grading. SDR passes straight through.</p></div>
+      <div class="card"><h3>Game audio to the capture card</h3><p>Forwards one application's audio to the card's HDMI audio, digitally, while it keeps playing to your speakers.</p></div>
+      <div class="card"><h3>Light on the game</h3><p>Render on integrated graphics, capture limits on Windows 11 24H2, partial redraw, a CPU saver and the lowest GPU priority.</p></div>
+      <div class="card"><h3>Mouse kept off the capture display</h3><p>While mirroring, and on any display you choose while not, without hooking the mouse.</p></div>
+      <div class="card"><h3>Profiles and tray</h3><p>Three complete profiles, start at sign-in, and quick settings for source, target, 60/30 fps and tone mapping in the tray.</p></div>
+    </div>
+  </section>
+
+  <section id="setup">
+    <h2>Set up in a minute</h2>
+    <ol>
+      <li>Download <code>UCMIROR-&lt;version&gt;-Setup.exe</code> (or the portable exe) from the <a href="https://github.com/RedrixTTV/UCMIROR/releases/latest">latest release</a> and run it.</li>
+      <li>Set the capture card's display to <strong>1920 × 1080 at 60 Hz</strong> in Windows display settings.</li>
+      <li>Double-click the tray icon. On <strong>Source &amp; target</strong>, pick your game (or a monitor) and set <strong>Target monitor</strong> to the capture card.</li>
+      <li>Press <strong>Start mirroring</strong>. For HDR games adjust <strong>Paper white</strong>; for game audio set up the <strong>Audio</strong> page.</li>
+    </ol>
+    <p>Needs Windows 10 (2004 or later) or Windows 11, 64-bit, and any DirectX 11 GPU. Works with any capture card that Windows shows as a display. Every page is explained in the <a href="GUIDE.html">complete guide</a>.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <details><summary>How do I mirror my game to a capture card for dual-PC streaming?</summary><p>Install UCMIROR on the gaming PC, set the capture card's display to 1920 × 1080 at 60 Hz, pick your game window (or monitor) as the source and the capture card as the target, then press Start mirroring. The streaming PC sees the mirrored picture through the capture card.</p></details>
+    <details><summary>Why does my HDR game look grey or washed out on the capture card?</summary><p>Capture cards take SDR, so an HDR picture sent as-is looks grey and washed out. UCMIROR tone maps HDR to SDR on the GPU (BT.2390 by default), with a Paper white control for brightness.</p></details>
+    <details><summary>How do I get game audio to the capture card without "Listen to this device"?</summary><p>UCMIROR captures one application's audio inside Windows (per-process loopback) and plays it to the capture card's HDMI audio device, while the game keeps playing to your speakers. Nothing goes through your DAC.</p></details>
+    <details><summary>Is it an alternative to the OBS Fullscreen Projector?</summary><p>Yes. It needs no OBS on the gaming PC, mirrors just the game window if you like, keeps the mouse out of the capture card's display and runs from the system tray.</p></details>
+    <details><summary>Is it safe with anti-cheat?</summary><p>It uses documented Windows capture APIs (Desktop Duplication, Windows.Graphics.Capture and per-application audio loopback) and never injects into a game, hooks it or reads its memory.</p></details>
+    <details><summary>Is it free?</summary><p>Yes. Free and open source under the MIT licence, and it sends nothing over the network. If it's useful to you, you can <a href="https://buymeacoffee.com/redrixgt">buy me a coffee</a>.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    UCMIROR (Universal Capture Mirror, formerly Redrix Mirror) · © 2026 Redrix · <a href="https://github.com/RedrixTTV/UCMIROR/blob/main/LICENSE">MIT licence</a> · based on <a href="https://github.com/RitschyRigz/ritschy-mirror">RitschyMirror</a> by RitschyRigz ·
+    <a href="https://github.com/RedrixTTV/UCMIROR">Source on GitHub</a> · <a href="CONFIGURATION.html">Configuration reference</a><br>
+    Not affiliated with Microsoft, OBS Project or any capture-card maker; names are used only to describe compatibility.
+  </div>
+</footer>
+</body>
+</html>

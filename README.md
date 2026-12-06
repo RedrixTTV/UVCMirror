@@ -1,14 +1,14 @@
-# UCMIROR
+# UCMIROR – mirror a monitor or game window to a capture card (HDR to SDR)
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20UCMIROR-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/redrixgt)
 [![Latest release](https://img.shields.io/github/v/release/RedrixTTV/UCMIROR?label=download)](https://github.com/RedrixTTV/UCMIROR/releases/latest)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-**Universal Capture Mirror.** A lightweight Windows tray app that mirrors a monitor, or just your game window, to a capture card: with proper HDR → SDR tone mapping, the mouse kept off the card's display, and the game's own audio on the card's HDMI audio. Built for dual-PC streaming setups.
+**UCMIROR (Universal Capture Mirror)** is a free, open-source Windows tray app for **dual-PC streaming**. It mirrors a monitor, or just your game window, to an **HDMI capture card**, with proper **HDR → SDR tone mapping** (no more grey, washed-out stream), the mouse kept off the capture display, and the **game's own audio** sent to the card's HDMI audio. A lighter alternative to duplicating your display or running the OBS Fullscreen Projector on the gaming PC.
 
 ![UCMIROR's Source & target page](docs/images/source.png)
 
-**[Download](https://github.com/RedrixTTV/UCMIROR/releases/latest)** · **[Full guide](docs/GUIDE.md)** · **[Buy me a coffee](https://buymeacoffee.com/redrixgt)**
+**[Download](https://github.com/RedrixTTV/UCMIROR/releases/latest)** · **[Website](https://redrixttv.github.io/UCMIROR/)** · **[Full guide](docs/GUIDE.md)** · **[Buy me a coffee](https://buymeacoffee.com/redrixgt)**
 
 ## Features
 
@@ -47,6 +47,16 @@
 
 Every page is explained in the **[guide](docs/GUIDE.md)**, and every setting key in the **[configuration reference](docs/CONFIGURATION.md)**.
 
+## Questions
+
+**How do I mirror my game to a capture card for dual-PC streaming?** Set the card's display to 1920 × 1080 at 60 Hz, pick your game window as the source and the capture card as the target, and press Start mirroring. The streaming PC sees it through the card.
+
+**Why does my HDR game look grey or washed out on the capture card?** Capture cards take SDR. UCMIROR tone maps HDR to SDR on the GPU (BT.2390 by default); raise Paper white if it looks dark.
+
+**How do I get game audio to the capture card without "Listen to this device"?** The Audio page captures one application's audio inside Windows and plays it to the card's HDMI audio, while the game keeps playing to your speakers.
+
+**Which capture cards work?** Any card Windows shows as a display (HDMI capture cards from Elgato, AVerMedia, generic USB 3 cards and others). 1080p60 cards work best set to 1920 × 1080 at 60 Hz.
+
 ## Anti-cheat and privacy
 
 UCMIROR captures with documented Windows APIs (Desktop Duplication, Windows.Graphics.Capture and per-application audio loopback). It never injects into a game, hooks it or reads its memory. It runs without administrator rights and sends nothing over the network: there is no update check, and the links on the About page open in your browser only when you click them. What it changes on your system is listed in the [code signing policy](CODE_SIGNING_POLICY.md#what-ucmiror-changes-on-your-system).
@@ -84,6 +94,6 @@ Settings and log: `%LOCALAPPDATA%\UCMIROR`. Profiles: the `profiles` folder next
 
 Free software under the [MIT License](LICENSE). UCMIROR is based on [RitschyMirror](https://github.com/RitschyRigz/ritschy-mirror) by RitschyRigz (MIT), whose copyright notice is kept in the licence. Credits and third-party components: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-UCMIROR is not affiliated with or endorsed by Microsoft, NVIDIA, AMD, Intel or any capture-card maker. Product names are used only to describe compatibility.
+UCMIROR is not affiliated with or endorsed by Microsoft, the OBS Project, NVIDIA, AMD, Intel or any capture-card maker. Product names are used only to describe compatibility.
 
 If UCMIROR is useful to you, you can [buy me a coffee](https://buymeacoffee.com/redrixgt) (also on the app's About page).

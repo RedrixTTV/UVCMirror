@@ -274,4 +274,4 @@ Capturing always costs a little on the game's GPU; avoiding that would mean hook
 
 **Building:** install `winget install Microsoft.DotNet.SDK.9` and `winget install JRSoftware.InnoSetup`, then double-click `build.bat`. You get `dist\UCMIROR-<version>.exe` (self-contained) and `dist\UCMIROR-<version>-Setup.exe`. The version lives in `version.txt`; `bump.bat` raises it (2.0.5 → 2.1.0, and 2.9.x → 3.0.0, never 2.10.0; `bump.bat patch` and `bump.bat major` also work).
 
-**Releases:** commit the new `version.txt`, then publish a release on GitHub tagged `v<version>`. The workflow builds it, signs it once SignPath is set up ([SIGNING.md](../SIGNING.md)), and attaches both files.
+**Releases:** commit the new `version.txt`, then publish a release on GitHub tagged `v<version>`. The workflow builds it, signs it once SignPath is set up ([SIGNING.md](https://github.com/RedrixTTV/UCMIROR/blob/main/SIGNING.md)), and attaches the installer, the portable exe and a source zip.
