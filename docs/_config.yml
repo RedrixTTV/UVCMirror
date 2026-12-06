@@ -1,28 +1,28 @@
 # GitHub Pages site for UCMIROR: https://redrixttv.github.io/UCMIROR/
-# index.html is the landing page; GUIDE.md and CONFIGURATION.md are rendered as GUIDE.html and
-# CONFIGURATION.html. jekyll-seo-tag adds titles, descriptions and social cards to those pages,
-# and jekyll-sitemap writes sitemap.xml for search engines.
-title: UCMIROR – Universal Capture Mirror
-description: >-
-  Free, open-source Windows app for dual-PC streaming: mirror a monitor or a single game window
-  to an HDMI capture card, with HDR to SDR tone mapping and the game's own audio.
+# index.html is the landing page; GUIDE.md and CONFIGURATION.md are published as GUIDE.html and CONFIGURATION.html.
+title: UCMIROR
+description: Free, open-source capture card mirror for Windows - mirror a monitor or game window to an HDMI capture card for dual-PC streaming, with HDR to SDR tone mapping and the game's own audio. An OBS Fullscreen Projector alternative.
 url: https://redrixttv.github.io
 baseurl: /UCMIROR
-image: /social-preview.png
+author: RedrixTTV
 lang: en
-author: Redrix
-twitter:
-  card: summary_large_image
-social:
-  name: Redrix
-  links:
-    - https://github.com/RedrixTTV
 theme: jekyll-theme-primer
 plugins:
-  - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-seo-tag
   - jekyll-optional-front-matter
   - jekyll-relative-links
-  - jekyll-titles-from-headings
-relative_links:
-  enabled: true
+defaults:
+  - scope: { path: "GUIDE.md" }
+    values:
+      title: "UCMIROR Guide - mirror a game to a capture card, HDR to SDR, game audio and dual-PC streaming setup"
+      description: "Complete guide to UCMIROR: setting up a capture card for dual-PC streaming, every settings page, HDR to SDR tone mapping, game audio forwarding, performance and troubleshooting."
+      image: /social-preview.png
+  - scope: { path: "CONFIGURATION.md" }
+    values:
+      title: "UCMIROR configuration reference - every mirror_config.json setting"
+      description: "Every key in UCMIROR's mirror_config.json: its default, what it does and whether it applies live."
+      image: /social-preview.png
+  - scope: { path: "googleb42c13587769a7fe.html" }
+    values:
+      sitemap: false
