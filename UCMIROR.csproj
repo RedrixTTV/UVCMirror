@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- A Windows SDK TFM (rather than plain net9.0-windows) unlocks the WinRT projections,
+         among them Windows.Graphics.Capture (WGC) for window / full-screen app capture. WinForms
+         stays. API surface 26100 (so IsBorderRequired and the 24H2 capture throttle,
+         MinUpdateInterval, are both known) but a runtime floor of 19041, so the app still runs
+         on Windows 10 (2004+, the WGC minimum); newer APIs are version-guarded at runtime
+         (OperatingSystem.IsWindowsVersionAtLeast plus ApiInformation). -->
+    <TargetFramework>net9.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AssemblyName>UCMIROR</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <!-- The one place the version lives: version.txt (bump it with bump.bat). The installer reads it too. -->
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)version.txt').Trim())</Version>
+    <Product>UCMIROR</Product>
+    <AssemblyTitle>UCMIROR - Universal Capture Mirror</AssemblyTitle>
+    <Company>Redrix</Company>
+    <Description>Universal Capture Mirror - mirrors a display or window to a capture card (HDR-to-SDR tone mapping)</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Vortice.Direct3D11" Version="3.6.2" />
+    <PackageReference Include="Vortice.DXGI" Version="3.6.2" />
+    <PackageReference Include="Vortice.D3DCompiler" Version="3.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Assets\mirror_config.json">
+      <!-- Kept in Assets\ in the source; lands next to the exe as default_config.json, the
+           starting settings copied into %LocalAppData%\UCMIROR on a first run. -->
+      <Link>default_config.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Icons for the tray and the window (fixed LogicalName so AppIcon.Load finds them).
+         app.ico = the program's wireframe-monitor icon (window, taskbar, shortcuts, installer);
+         the other three are the tray badge in the colour of each mirroring state. -->
+    <EmbeddedResource Include="Assets\app.ico">
+      <LogicalName>app.ico</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\app_run.ico">
+      <LogicalName>app_run.ico</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\app_warn.ico">
+      <LogicalName>app_warn.ico</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\app_idle.ico">
+      <LogicalName>app_idle.ico</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

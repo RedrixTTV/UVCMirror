@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+publish/
+dist/
+.vs/
+*.user
+
+# Runtime / user state (if a portable copy is run from here)
+mirror.log
+app_settings.json
+
+# Generated previews (the .ico files ARE tracked)
+smoketest*.png
+Assets/*.png
+
+# Local code-signing command (holds your certificate name)
+sign.local.bat

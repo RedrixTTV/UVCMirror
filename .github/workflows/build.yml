@@ -1,0 +1,193 @@
+# Builds UCMIROR.exe and the installer on GitHub's Windows runners, from the source in this repository.
+# Runs on every push to main and pull request (unsigned, as a check), on demand, and when a release is published
+# on GitHub (Releases -> Draft a new release, tag v2.0.5): then it builds that version and attaches
+# UCMIROR-<version>-Setup.exe and the portable UCMIROR-<version>.exe to the release.
+#
+# Signing (SignPath Foundation, free for open source; see SIGNING.md) switches on by itself for releases and manual
+# runs once these are set in the repository settings: variable SIGNPATH_ORGANIZATION_ID and secret
+# SIGNPATH_API_TOKEN. Until then the build is unsigned. UCMIROR.exe is signed first, so the installer carries the
+# signed exe; then the installer. Every signing request still waits for manual approval in SignPath.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SIGN: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' && (github.event_name == 'release' || github.event_name == 'workflow_dispatch') }}
+
+jobs:
+  build:
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      # version.txt is the one version number: the app, build.bat and the installer all read it. A release's tag
+      # must match it, and the middle number stops at 9 (2.9.x is followed by 3.0.0).
+      - name: Read version
+        id: version
+        shell: pwsh
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          $v = (Get-Content version.txt -Raw).Trim()
+          if ($v -notmatch '^(\d+)\.(\d+)\.(\d+)$') { throw "version.txt should hold a version like 2.0.5, found '$v'" }
+          if ([int]$Matches[2] -gt 9) { throw "Version ${v}: after x.9 comes the next major, (x+1).0.0" }
+          if ($env:TAG -and "v$v" -ne $env:TAG) { throw "Release tag $env:TAG does not match version.txt ($v)" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Publish UCMIROR.exe
+        shell: pwsh
+        run: >
+          dotnet publish UCMIROR.csproj -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true -p:DebugType=none
+          -p:Version=${{ steps.version.outputs.version }} -o publish
+
+      # Same file list as the single exe, unpacked, so every bundled file can be checked against
+      # THIRD-PARTY-NOTICES.md. Anything not listed there fails the build.
+      - name: Check bundled files
+        shell: pwsh
+        run: |
+          dotnet publish UCMIROR.csproj -c Release -r win-x64 --self-contained true -p:DebugType=none -o check
+          $dlls = Get-ChildItem check -Recurse -File -Include *.dll | ForEach-Object Name | Sort-Object
+          $known = '^(Vortice\..+|SharpGen\.Runtime.*|Microsoft\.Windows\.SDK\.NET|WinRT\.Runtime|UCMIROR|System(\..+)?|Microsoft\..+|mscorlib|netstandard|WindowsBase|Accessibility|clrcompression|clretwrc|clrgc|clrgcexp|clrjit|coreclr|hostfxr|hostpolicy|mscordaccore.*|mscordbi|mscorrc|msquic|createdump|D3DCompiler_47_cor3|PenImc_cor3|PresentationNative_cor3|vcruntime140_cor3|wpfgfx_cor3|api-ms-win-.+|ucrtbase)\.dll$'
+          "Bundled: $($dlls.Count) DLLs. Outside the .NET runtime's System.* and Microsoft.*:"
+          $dlls | Where-Object { $_ -notmatch '^(System|Microsoft)(\.|$)' } | ForEach-Object { "  $_" }
+          $unknown = $dlls | Where-Object { $_ -notmatch $known }
+          if ($unknown) { $unknown | ForEach-Object { Write-Error "Not covered by THIRD-PARTY-NOTICES.md: $_" }; exit 1 }
+          "All covered by THIRD-PARTY-NOTICES.md."
+
+      - name: Upload unsigned exe for signing
+        id: upload-exe
+        if: env.SIGN == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-exe
+          path: publish/UCMIROR.exe
+          if-no-files-found: error
+
+      - name: Sign UCMIROR.exe (SignPath)
+        if: env.SIGN == 'true'
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'UCMIROR' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_EXE_CONFIG || 'exe' }}
+          github-artifact-id: ${{ steps.upload-exe.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 86400
+          output-artifact-directory: signed-exe
+
+      - name: Use signed exe
+        if: env.SIGN == 'true'
+        shell: pwsh
+        run: Copy-Item signed-exe\UCMIROR.exe publish\UCMIROR.exe -Force
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup --no-progress -y }
+
+      - name: Build installer
+        shell: pwsh
+        run: >
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q
+          "/DAppVersion=${{ steps.version.outputs.version }}" installer\UCMIROR.iss
+
+      - name: Upload unsigned installer for signing
+        id: upload-setup
+        if: env.SIGN == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-setup
+          path: dist/UCMIROR-*-Setup.exe
+          if-no-files-found: error
+
+      - name: Sign installer (SignPath)
+        if: env.SIGN == 'true'
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'UCMIROR' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_SETUP_CONFIG || 'setup' }}
+          github-artifact-id: ${{ steps.upload-setup.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 86400
+          output-artifact-directory: signed-setup
+
+      - name: Use signed installer
+        if: env.SIGN == 'true'
+        shell: pwsh
+        run: Copy-Item signed-setup\*.exe dist\ -Force
+
+      - name: Name the portable exe
+        shell: pwsh
+        run: Copy-Item publish\UCMIROR.exe "dist\UCMIROR-${{ steps.version.outputs.version }}.exe" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UCMIROR-${{ steps.version.outputs.version }}
+          path: dist/UCMIROR-*.exe
+          if-no-files-found: error
+
+  attach:
+    name: Attach files to the release
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: UCMIROR-${{ needs.build.outputs.version }}
+          path: dist
+
+      # Attach the installer and the portable exe. If the release was published without a description, fill it in
+      # from this version's section of CHANGELOG.md.
+      - name: Attach files and notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+          BODY: ${{ github.event.release.body }}
+          VER: ${{ needs.build.outputs.version }}
+        run: |
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            "dist/UCMIROR-${VER}.exe" "dist/UCMIROR-${VER}-Setup.exe"
+          if [ -z "$(printf '%s' "$BODY" | tr -d '[:space:]')" ]; then
+            awk -v head="## ${VER}" '$0 == head || index($0, head " ") == 1 { f = 1; next } f && /^## / { exit } f { print }' \
+              CHANGELOG.md > notes.md
+            [ -s notes.md ] || echo "See CHANGELOG.md." > notes.md
+            {
+              echo
+              echo "---"
+              echo "**Install or update:** download \`UCMIROR-${VER}-Setup.exe\` and run it. It installs to Program Files and updates an existing install in place."
+              echo "**Portable:** \`UCMIROR-${VER}.exe\` runs on its own, no installer needed."
+            } >> notes.md
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
+          fi
