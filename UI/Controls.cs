@@ -549,8 +549,11 @@ internal sealed class StatusPill : Control
 }
 
 /// <summary>
-/// The app badge at the top of the sidebar: the icon's white wireframe TV on its red
-/// gradient, drawn rather than shrunk from the .ico so it stays sharp at 36 px.
+/// The app's logo in the sidebar: the same white wireframe monitor as UCMIROR.exe's icon on the
+/// taskbar (Assets/make_icon.py, draw_monitor) - a rounded landscape screen, a short neck and a
+/// foot with round ends - drawn as vectors at the control's size. Like the icon it has a thin
+/// dark edge round the white, which disappears on the dark sidebar and keeps the outline
+/// readable on a light one.
 /// </summary>
 internal sealed class BrandMark : Control
 {
@@ -565,38 +568,43 @@ internal sealed class BrandMark : Control
     protected override void OnPaint(PaintEventArgs e)
     {
         var g = e.Graphics;
-        g.SmoothingMode = SmoothingMode.AntiAlias;
         using (var back = new SolidBrush(BackColor)) g.FillRectangle(back, ClientRectangle);
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.PixelOffsetMode = PixelOffsetMode.HighQuality;
 
+        // Same proportions as draw_monitor in Assets/make_icon.py, for an n x n square.
         float n = Math.Min(Width, Height);
-        var box = new Rectangle(0, 0, (int)n - 1, (int)n - 1);
-        using (var path = Theme.Round(box, 8))
-        using (var grad = new LinearGradientBrush(box, Theme.BrandTop, Theme.BrandBottom, LinearGradientMode.Vertical))
-            g.FillPath(grad, path);
+        float stroke = Math.Max(1.5f, n / 12f);
+        float edge = Math.Max(1f, n / 32f);
+        float half = stroke / 2;
+        var screen = RectangleF.FromLTRB(n * 0.09f + half, n * 0.17f + half, n * 0.91f - half, n * 0.66f - half);
+        float rad = n * 0.09f;
+        float neckTop = screen.Bottom + half, footY = n * 0.84f, cx = n / 2;
+        float fx0 = n * 0.32f, fx1 = n * 0.68f;
 
-        // Same proportions as Assets/make_icon.py: screen outline, antenna V, stand bar.
-        float stroke = Math.Max(2f, n * 0.075f);
-        using var pen = new Pen(Color.White, stroke) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round };
-        var screen = new RectangleF(n * 0.19f + stroke / 2, n * 0.30f + stroke / 2,
-                                    n * 0.62f - stroke, n * 0.40f - stroke);
-        using (var sp = RoundF(screen, n * 0.06f)) g.DrawPath(pen, sp);
-        float top = n * 0.30f + stroke / 2;
-        using (var ant = new Pen(Color.White, Math.Max(1.6f, n * 0.06f)) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+        // Centre the drawing in the control if it isn't square.
+        g.TranslateTransform((Width - n) / 2f, (Height - n) / 2f);
+
+        void Draw(Color colour, float width)
         {
-            g.DrawLine(ant, n / 2, top, n * 0.34f, n * 0.11f);
-            g.DrawLine(ant, n / 2, top, n * 0.66f, n * 0.11f);
+            using var pen = new Pen(colour, width)
+            {
+                StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round,
+            };
+            using (var path = RoundF(screen, rad)) g.DrawPath(pen, path);
+            g.DrawLine(pen, cx, neckTop, cx, footY);
+            g.DrawLine(pen, fx0, footY, fx1, footY);
         }
-        float bh = Math.Max(2f, n * 0.06f);
-        using (var bar = RoundF(new RectangleF(n * 0.30f, n * 0.78f, n * 0.40f, bh), bh / 2))
-        using (var white = new SolidBrush(Color.White))
-            g.FillPath(white, bar);
+
+        // The dark contour first, then the white outline over it - as in the icon.
+        Draw(Color.FromArgb(215, 28, 28, 32), stroke + 2 * edge);
+        Draw(Color.White, stroke);
     }
 
     private static GraphicsPath RoundF(RectangleF r, float radius)
     {
         var p = new GraphicsPath();
         float d = Math.Min(radius * 2, Math.Min(r.Width, r.Height));
-        if (d <= 0) { p.AddRectangle(r); return p; }
         p.AddArc(r.X, r.Y, d, d, 180, 90);
         p.AddArc(r.Right - d, r.Y, d, d, 270, 90);
         p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);

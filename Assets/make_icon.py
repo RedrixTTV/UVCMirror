@@ -11,7 +11,10 @@ network icon - rounded corners, round line ends, no antennas, no badge. A thin d
 round the white strokes so the outline still reads on a light background (the installer, a
 light taskbar or desktop); on a dark one it disappears into it.
 
-The mark: a white wireframe TV - screen outline, antennas and a stand bar - on a rounded-square
+The settings window's sidebar logo (BrandMark in UI/Controls.cs) draws app.ico's monitor with
+the same proportions, so the two match.
+
+The tray mark: a white wireframe TV - screen outline, antennas and a stand bar - on a rounded-square
 badge with a top-to-bottom gradient, in the style of Creative Stage Arc's icon. The badge colour
 carries the mirroring state in the tray; the TV is always white.
 

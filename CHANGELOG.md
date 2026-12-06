@@ -2,11 +2,12 @@
 
 ## 2.0.5
 First release from the UCMIROR repository, and the first set up for code signing. The app works as in 2.0.0 below, which was never published as a release.
+- **Sidebar logo:** the settings window's logo is now the same white wireframe monitor as the taskbar icon, instead of the red TV badge. The tray icon keeps its red, orange and green status badge.
 - **About page:** a **Buy me a coffee** button replaces **Check for updates**. It opens the project's support page in your browser, only when clicked.
 - **No network use at all.** The update check is removed, both the button and the quiet check at startup with its tray balloon. New versions are on the Releases page. The repository and original-project links on About still open in your browser when clicked.
 - **One version number for everything:** `version.txt`, read by the app, build.bat and the installer. `bump.bat` raises it: 2.0.5 → 2.1.0 … 2.9.0 → 3.0.0 (never 2.10.0); `bump.bat patch` and `bump.bat major` also work.
 - **Optional code signing:** with `sign.local.bat` (copied from `sign.example.bat`), build.bat signs UCMIROR.exe and Inno Setup signs the installer and uninstaller. Without it the build is unsigned, as before. See SIGNING.md.
-- **GitHub Actions** builds on every push and attaches `UCMIROR-<version>-Setup.exe` and `UCMIROR-<version>.exe` to each published release. Once SignPath Foundation is set up (see SIGNING.md) it signs UCMIROR.exe and the installer for releases. It also checks that every bundled file is covered by THIRD-PARTY-NOTICES.md.
+- **GitHub Actions** builds on every push and attaches `UCMIROR-<version>-Setup.exe`, `UCMIROR-<version>.exe` and `UCMIROR-<version>-Source.zip` to each published release. Once SignPath Foundation is set up (see SIGNING.md) it signs UCMIROR.exe and the installer for releases. It also checks that every bundled file is covered by THIRD-PARTY-NOTICES.md.
 - Code signing policy, third-party notices and credits, and a funding link for the repository.
 - Docs: a shorter README and one complete guide (docs/GUIDE.md), plus the configuration reference.
 

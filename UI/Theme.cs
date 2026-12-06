@@ -59,10 +59,6 @@ internal static class Theme
     /// <summary>Text drawn on top of <see cref="Accent"/> - black on a light accent, white on a dark one.</summary>
     public static Color OnAccent { get; private set; } = Color.White;
 
-    /// <summary>The app's own colour, for the badge in the sidebar: the red of the icon.</summary>
-    public static readonly Color BrandTop = Color.FromArgb(246, 78, 78);
-    public static readonly Color BrandBottom = Color.FromArgb(196, 16, 28);
-
     public static Font Base { get; private set; } = SystemFonts.MessageBoxFont ?? new Font("Segoe UI", 9f);
     public static Font Strong { get; private set; } = SystemFonts.MessageBoxFont ?? new Font("Segoe UI", 9f);
     public static Font Small { get; private set; } = SystemFonts.MessageBoxFont ?? new Font("Segoe UI", 8f);

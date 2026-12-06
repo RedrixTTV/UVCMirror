@@ -1,7 +1,7 @@
 # Builds UCMIROR.exe and the installer on GitHub's Windows runners, from the source in this repository.
 # Runs on every push to main and pull request (unsigned, as a check), on demand, and when a release is published
 # on GitHub (Releases -> Draft a new release, tag v2.0.5): then it builds that version and attaches
-# UCMIROR-<version>-Setup.exe and the portable UCMIROR-<version>.exe to the release.
+# UCMIROR-<version>-Setup.exe, the portable UCMIROR-<version>.exe and UCMIROR-<version>-Source.zip to the release.
 #
 # Signing (SignPath Foundation, free for open source; see SIGNING.md) switches on by itself for releases and manual
 # runs once these are set in the repository settings: variable SIGNPATH_ORGANIZATION_ID and secret
@@ -168,7 +168,7 @@ jobs:
           name: UCMIROR-${{ needs.build.outputs.version }}
           path: dist
 
-      # Attach the installer and the portable exe. If the release was published without a description, fill it in
+      # Attach the installer, the portable exe and a source zip. If the release was published without a description, fill it in
       # from this version's section of CHANGELOG.md.
       - name: Attach files and notes
         env:
@@ -177,8 +177,9 @@ jobs:
           BODY: ${{ github.event.release.body }}
           VER: ${{ needs.build.outputs.version }}
         run: |
+          git archive --format=zip --prefix="UCMIROR-${VER}/" -o "dist/UCMIROR-${VER}-Source.zip" HEAD
           gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
-            "dist/UCMIROR-${VER}.exe" "dist/UCMIROR-${VER}-Setup.exe"
+            "dist/UCMIROR-${VER}-Setup.exe" "dist/UCMIROR-${VER}.exe" "dist/UCMIROR-${VER}-Source.zip"
           if [ -z "$(printf '%s' "$BODY" | tr -d '[:space:]')" ]; then
             awk -v head="## ${VER}" '$0 == head || index($0, head " ") == 1 { f = 1; next } f && /^## / { exit } f { print }' \
               CHANGELOG.md > notes.md

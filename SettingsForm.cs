@@ -213,7 +213,7 @@ public sealed class SettingsForm : Form
     // ── Navigation ────────────────────────────────────────────────────────
     private void BuildRailHeader()
     {
-        // Stage ARC's brand block: a 36 px badge, the name, and a dim line under it.
+        // Brand block: the app's 36 px wireframe-monitor logo (as on the taskbar), the name, and a dim line under it.
         var mark = new BrandMark { Location = new Point(18, 20), BackColor = Theme.Rail };
         var brand = new Label
         {
