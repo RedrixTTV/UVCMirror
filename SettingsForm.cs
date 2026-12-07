@@ -217,9 +217,10 @@ public sealed class SettingsForm : Form
         var mark = new BrandMark { Location = new Point(18, 20), BackColor = Theme.Rail };
         var brand = new Label
         {
+            // Sized by the label itself, so the whole name always fits, whatever the font and
+            // display scaling (a measured width came out a few pixels short and cut the last letter).
             Text = AppInfo.Name, Font = Theme.Brand, ForeColor = Theme.Text, BackColor = Theme.Rail,
-            AutoSize = false, Location = new Point(66, 18), Size = new Size(RailW - 74, 22),
-            TextAlign = ContentAlignment.MiddleLeft,
+            AutoSize = true, Location = new Point(66, 18), UseMnemonic = false,
         };
         // The full name under the short one; the version sits beside the short one, where
         // there is room for it.
@@ -229,18 +230,25 @@ public sealed class SettingsForm : Form
             BackColor = Theme.Rail, AutoSize = false, Location = new Point(66, 40), Size = new Size(RailW - 74, 18),
             TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true,
         };
-        int nameW = TextRenderer.MeasureText(AppInfo.Name, Theme.Brand, Size.Empty, TextFormatFlags.NoPadding).Width;
         var ver = new Label
         {
             Text = "v" + AppInfo.Version, Font = Theme.Small, ForeColor = Theme.TextFaint,
-            BackColor = Theme.Rail, AutoSize = false, Location = new Point(66 + nameW + 8, 20),
-            Size = new Size(Math.Max(10, RailW - 8 - (66 + nameW + 8)), 20), TextAlign = ContentAlignment.MiddleLeft,
+            BackColor = Theme.Rail, AutoSize = false, Location = new Point(66, 20), Size = new Size(10, 20),
+            TextAlign = ContentAlignment.MiddleLeft,
         };
-        brand.Width = nameW + 6;
+        // The version follows the name, wherever the name ends.
+        void PlaceVersion()
+        {
+            ver.Left = brand.Right + 4;
+            ver.Top = brand.Top + Math.Max(0, (brand.Height - ver.Height) / 2) + 1;
+            ver.Width = Math.Max(10, RailW - 8 - ver.Left);
+        }
+        brand.SizeChanged += (_, _) => PlaceVersion();
         _rail.Controls.Add(mark);
         _rail.Controls.Add(brand);
         _rail.Controls.Add(ver);
         _rail.Controls.Add(full);
+        PlaceVersion();
         _railY = 80;
     }
 
