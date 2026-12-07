@@ -1,17 +1,17 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// Three saved profiles: each one a complete copy of the app's settings - everything in
 /// mirror_config.json, the app settings that are settings (not the remembered window position),
 /// and whether the app starts at sign-in.
 ///
-/// They are kept in a "profiles" folder NEXT TO UCMIROR.exe, so they outlive an update, a
+/// They are kept in a "profiles" folder NEXT TO UVCMirror.exe, so they outlive an update, a
 /// reinstall and even an uninstall: the installer creates that folder writable for users and
 /// never removes it. Where the exe's folder cannot be written (a portable copy somewhere
-/// read-only), they fall back to %LocalAppData%\UCMIROR\profiles, and the Profile page says so.
+/// read-only), they fall back to %LocalAppData%\UVCMirror\profiles, and the Profile page says so.
 ///
 /// A profile from an older version loads fine: settings it does not have keep their defaults,
 /// and settings this version no longer knows are ignored - the same rules as mirror_config.json.

@@ -1,4 +1,4 @@
-"""Generates the UCMIROR icons.
+"""Generates the UVCMirror icons.
 
   app.ico      - the app (exe, shortcuts, taskbar, installer): a wireframe monitor, no badge
   app_idle.ico - tray, stopped:   red badge

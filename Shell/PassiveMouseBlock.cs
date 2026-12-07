@@ -1,9 +1,9 @@
 using Microsoft.Win32;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
-/// The Display page's "passive" mouse block: while UCMIROR is NOT mirroring, keeps the mouse off
+/// The Display page's "passive" mouse block: while UVCMirror is NOT mirroring, keeps the mouse off
 /// the displays picked there - typically a capture card's display that is still switched on, so
 /// the cursor cannot get lost on a screen nobody is looking at.
 ///
@@ -32,7 +32,7 @@ internal sealed class PassiveMouseBlock : IDisposable
 
     /// <summary>
     /// The display this window is on is never blocked, whatever is picked - the mouse must be
-    /// able to reach UCMIROR's own window. Follows the window as it moves (the Settings window
+    /// able to reach UVCMirror's own window. Follows the window as it moves (the Settings window
     /// calls Update when it changes display). IntPtr.Zero when the window closes.
     /// </summary>
     public void SetExemptWindow(IntPtr hwnd)

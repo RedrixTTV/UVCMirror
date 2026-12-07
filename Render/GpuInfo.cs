@@ -2,7 +2,7 @@ using Microsoft.Win32;
 using Vortice.DXGI;
 using static Vortice.DXGI.DXGI;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// One graphics adapter as the app sees it. VRAM is the adapter's own dedicated memory, which

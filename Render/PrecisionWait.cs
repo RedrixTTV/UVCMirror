@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// Sleeps until a point in time with sub-millisecond accuracy, without raising the system-wide
@@ -69,7 +69,7 @@ internal sealed class PrecisionWait : IDisposable
 /// <summary>
 /// Windows 11 "efficiency mode" (EcoQoS) for the whole process or one thread: Windows runs it
 /// on efficiency cores at a low clock and lets the CPU stay in deeper sleep states. Used while
-/// UCMIROR is NOT mirroring - only the tray, and the Display page's cursor check, are running
+/// UVCMirror is NOT mirroring - only the tray, and the Display page's cursor check, are running
 /// then - and on the cursor-check threads always. Never on the render or audio threads. Does
 /// nothing on Windows versions without it.
 /// </summary>

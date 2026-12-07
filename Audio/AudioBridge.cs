@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using static UCMIROR.Wasapi;
+using static UVCMirror.Wasapi;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>One audio endpoint the mirror can play to.</summary>
 public sealed class AudioEndpointInfo

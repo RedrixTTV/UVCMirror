@@ -1,5 +1,12 @@
 # Changelog
 
+UVCMirror was called UCMIROR from 1.24.0 to 2.0.5, and Redrix Mirror before that. Entries below 2.1.0 keep the name the app had at the time.
+
+## 2.1.0
+- Renamed from UCMIROR to **UVCMirror**, so the name reads as a word rather than a misspelling. UVC is USB Video Class, the standard USB capture cards use to appear in Windows. The program is now `UVCMirror.exe`, installed in `Program Files\UVCMirror`, with settings in `%LOCALAPPDATA%\UVCMirror` and saved profiles in the `profiles` folder next to it. Downloads are `UVCMirror-<version>-Setup.exe` and `UVCMirror-<version>.exe`. Nothing else about how it works has changed.
+- Upgrading from UCMIROR is automatic: the installer closes and removes UCMIROR (keeping its settings) and keeps start at sign-in on if it was. Your settings move from `%LOCALAPPDATA%\UCMIROR`, and your saved profiles from UCMIROR's program folder, into UVCMirror's; a profile slot UVCMirror already has is never overwritten. The portable exe does the same on its first start. Redrix Mirror installs are still replaced as before.
+- Repository, website, guide, screenshots and links updated for the new name.
+
 ## 2.0.5
 First release from the UCMIROR repository, and the first set up for code signing. The app works as in 2.0.0 below, which was never published as a release.
 - **Sidebar logo:** the settings window's logo is now the same white wireframe monitor as the taskbar icon, instead of the red TV badge. The tray icon keeps its red, orange and green status badge.

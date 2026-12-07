@@ -1,9 +1,9 @@
-# GitHub Pages site for UCMIROR: https://redrixttv.github.io/UCMIROR/
+# GitHub Pages site for UVCMirror: https://redrixttv.github.io/UVCMirror/
 # index.html is the landing page; GUIDE.md and CONFIGURATION.md are published as GUIDE.html and CONFIGURATION.html.
-title: UCMIROR
+title: UVCMirror
 description: Free, open-source capture card mirror for Windows - mirror a monitor or game window to an HDMI capture card for dual-PC streaming, with HDR to SDR tone mapping and the game's own audio. An OBS Fullscreen Projector alternative.
 url: https://redrixttv.github.io
-baseurl: /UCMIROR
+baseurl: /UVCMirror
 author: RedrixTTV
 lang: en
 theme: jekyll-theme-primer
@@ -15,13 +15,13 @@ plugins:
 defaults:
   - scope: { path: "GUIDE.md" }
     values:
-      title: "UCMIROR Guide - mirror a game to a capture card, HDR to SDR, game audio and dual-PC streaming setup"
-      description: "Complete guide to UCMIROR: setting up a capture card for dual-PC streaming, every settings page, HDR to SDR tone mapping, game audio forwarding, performance and troubleshooting."
+      title: "UVCMirror Guide - mirror a game to a capture card, HDR to SDR, game audio and dual-PC streaming setup"
+      description: "Complete guide to UVCMirror: setting up a capture card for dual-PC streaming, every settings page, HDR to SDR tone mapping, game audio forwarding, performance and troubleshooting."
       image: /social-preview.png
   - scope: { path: "CONFIGURATION.md" }
     values:
-      title: "UCMIROR configuration reference - every mirror_config.json setting"
-      description: "Every key in UCMIROR's mirror_config.json: its default, what it does and whether it applies live."
+      title: "UVCMirror configuration reference - every mirror_config.json setting"
+      description: "Every key in UVCMirror's mirror_config.json: its default, what it does and whether it applies live."
       image: /social-preview.png
   - scope: { path: "googleb42c13587769a7fe.html" }
     values:

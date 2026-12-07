@@ -1,6 +1,6 @@
 using Vortice.Direct3D11;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// Runs the capture on its own thread (multi_threaded), so that grabbing the next frame from

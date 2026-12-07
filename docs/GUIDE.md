@@ -1,29 +1,29 @@
-# UCMIROR 2.0.5 — Complete Guide
+# UVCMirror 2.1.0 — Complete Guide
 
-Guide for UCMIROR 2.0.5 · [Download](https://github.com/RedrixTTV/UCMIROR/releases) · [Support the project](https://buymeacoffee.com/redrixgt)
+Guide for UVCMirror 2.1.0 · [Download](https://github.com/RedrixTTV/UVCMirror/releases) · [Support the project](https://buymeacoffee.com/redrixgt)
 
-UCMIROR (Universal Capture Mirror) is a Windows tray app that mirrors a monitor, or a single window such as your game, to a capture card. It tone maps HDR to SDR on the GPU, fits the picture to the card, keeps your mouse off the card's display, and can send the game's own audio to the card's HDMI audio.
+UVCMirror (formerly called UCMIROR) is a Windows tray app that mirrors a monitor, or a single window such as your game, to a capture card. It tone maps HDR to SDR on the GPU, fits the picture to the card, keeps your mouse off the card's display, and can send the game's own audio to the card's HDMI audio. The name comes from UVC (USB Video Class), the standard USB capture cards use to appear in Windows.
 
-## 1. What UCMIROR is for
+## 1. What UVCMirror is for
 
-In a two-PC streaming setup the gaming PC sends its picture through an HDMI capture card to a second PC, which encodes and streams. On the gaming PC the capture card is just another monitor, and UCMIROR decides what goes on it.
+In a two-PC streaming setup the gaming PC sends its picture through an HDMI capture card to a second PC, which encodes and streams. On the gaming PC the capture card is just another monitor, and UVCMirror decides what goes on it.
 
 ```
  Gaming PC                                         Streaming PC
 ┌─────────────────────────────────────┐   HDMI    ┌──────────────────────┐
 │ Game ──► your monitor               │  video +  │ Capture card (USB)   │
-│   └─► UCMIROR ──► capture card  ────┼──audio───►│   ──► OBS / Discord  │
+│   └─► UVCMirror ──► capture card  ────┼──audio───►│   ──► OBS / Discord  │
 │       (tone map, fit, game audio)   │           └──────────────────────┘
 └─────────────────────────────────────┘
 ```
 
-| The usual way | Its catch | UCMIROR |
+| The usual way | Its catch | UVCMirror |
 | --- | --- | --- |
 | Duplicate displays in Windows | Both displays share one mode; an HDR game arrives grey and washed out | Tone maps HDR to SDR and renders at the card's own size |
 | OBS Fullscreen Projector | Needs OBS on the gaming PC; the mouse wanders onto the card's display | No OBS needed; the mouse is kept off that display |
 | Windows "Listen to this device" | Only forwards an input, so game audio goes out through your DAC and back in | Takes the game's own audio inside Windows, before any hardware |
 
-UCMIROR only uses documented Windows capture APIs. It never injects into a game, hooks it or reads its memory, and it sends nothing over the network.
+UVCMirror only uses documented Windows capture APIs. It never injects into a game, hooks it or reads its memory, and it sends nothing over the network.
 
 ## 2. Installing and first start
 
@@ -34,11 +34,11 @@ UCMIROR only uses documented Windows capture APIs. It never injects into a game,
 | Windows 11 24H2 (26100+) | Only for the capture limits; older builds switch them off |
 | A capture card | Anything that appears in Windows as a display |
 
-**Install:** run `UCMIROR-<version>-Setup.exe` from the [Releases page](https://github.com/RedrixTTV/UCMIROR/releases/latest). Choose **all users** (Program Files, admin prompt) or **just me** (no admin), then the shortcuts and whether it starts when you sign in. It starts in the tray when it finishes.
+**Install:** run `UVCMirror-<version>-Setup.exe` from the [Releases page](https://github.com/RedrixTTV/UVCMirror/releases/latest). Choose **all users** (Program Files, admin prompt) or **just me** (no admin), then the shortcuts and whether it starts when you sign in. It starts in the tray when it finishes.
 
-**Portable:** `UCMIROR-<version>.exe` runs on its own from anywhere. Settings are kept in the same place either way.
+**Portable:** `UVCMirror-<version>.exe` runs on its own from anywhere. Settings are kept in the same place either way.
 
-**Updating:** run the newer installer. It finds the existing install, closes UCMIROR, updates it in place and reopens it. Settings and profiles are kept. It also removes an install still called Redrix Mirror (this app's name up to 1.23.0) and moves its settings over.
+**Updating:** run the newer installer. It finds the existing install, closes UVCMirror, updates it in place and reopens it. Settings and profiles are kept. It also removes an install still called UCMIROR (this app's name in 1.24.0–2.0.5) or Redrix Mirror (up to 1.23.0) and moves its settings and saved profiles over.
 
 **Uninstalling** removes the program, shortcuts and the sign-in entry, keeps your profiles, and asks whether to delete your settings too (default: keep them).
 
@@ -52,7 +52,7 @@ UCMIROR only uses documented Windows capture APIs. It never injects into a game,
 4. Press **Start mirroring**. The tray icon turns green once frames reach the card.
 5. For an **HDR game**, adjust **Paper white** and **Exposure** on **Image** while watching the stream. Changes show straight away.
 6. For **game audio**, open **Audio**: turn on forwarding, pick the game, set **Play to** to the capture card, then **Restart render**.
-7. To keep it all, **Save here** on a **Profile**, and on **About** turn on **Start UCMIROR when I sign in** and **Start mirroring automatically**.
+7. To keep it all, **Save here** on a **Profile**, and on **About** turn on **Start UVCMirror when I sign in** and **Start mirroring automatically**.
 
 ## 3. Window, tray and status
 
@@ -64,7 +64,7 @@ The settings window follows your Windows light or dark mode and accent colour. T
 | --- | --- |
 | **Start / Stop mirroring** | Turns the mirror on and off |
 | **Restart render** | Rebuilds the mirror; settings marked *render restart* take effect |
-| **Close** | Hides the window; UCMIROR keeps running in the tray |
+| **Close** | Hides the window; UVCMirror keeps running in the tray |
 
 The **status** at the foot of the sidebar shows the frame rate being delivered, the present mode and the audio route. Its dot matches the tray icon:
 
@@ -85,7 +85,7 @@ The **status** at the foot of the sidebar shows the frame rate being delivered, 
 | **60 fps / 30 fps** | Present mode, applies live |
 | **HDR tone mapping** | On or off, applies live |
 
-A new source, window or target while mirroring restarts the render for you. The Start menu also has **UCMIROR Settings**, which opens straight into the window.
+A new source, window or target while mirroring restarts the render for you. The Start menu also has **UVCMirror Settings**, which opens straight into the window.
 
 ## 4. Source & target
 
@@ -173,9 +173,9 @@ Audio settings apply on **Start mirroring** and **Restart render**. Problems go 
 
 ## 10. Display, Profile and About
 
-**Display** keeps the mouse off chosen displays while UCMIROR is **not** mirroring, for a capture card's display that stays on. Click **Block** on a display to light it up; click again to free it. At least one display always stays free, and the display the Settings window is on can't be blocked (*UCMIROR is open here*). Every desktop display is listed, including EDID passthroughs and USB displays; a display set to *Duplicate* must be set to *Extend* first. While mirroring, *Keep the mouse off the target display* decides instead. It watches the cursor rather than hooking the mouse, so it never holds up input in games.
+**Display** keeps the mouse off chosen displays while UVCMirror is **not** mirroring, for a capture card's display that stays on. Click **Block** on a display to light it up; click again to free it. At least one display always stays free, and the display the Settings window is on can't be blocked (*UVCMirror is open here*). Every desktop display is listed, including EDID passthroughs and USB displays; a display set to *Duplicate* must be set to *Extend* first. While mirroring, *Keep the mouse off the target display* decides instead. It watches the cursor rather than hooking the mouse, so it never holds up input in games.
 
-**Profile** has three slots. **Save here** stores every setting (every page, plus start at sign-in and automatic mirroring) and asks before replacing one; **Load** puts them back and offers to restart the render. Profiles live in a `profiles` folder next to `UCMIROR.exe`, which the installer makes writable and never removes, so they survive updates and uninstalls. Copy a `profileN.json` to move one to another PC.
+**Profile** has three slots. **Save here** stores every setting (every page, plus start at sign-in and automatic mirroring) and asks before replacing one; **Load** puts them back and offers to restart the render. Profiles live in a `profiles` folder next to `UVCMirror.exe`, which the installer makes writable and never removes, so they survive updates and uninstalls. Copy a `profileN.json` to move one to another PC.
 
 ![The About page](images/about.png)
 
@@ -185,11 +185,11 @@ Audio settings apply on **Start mirroring** and **Restart render**. Problems go 
 | --- | --- |
 | Buy me a coffee | Opens the project's [support page](https://buymeacoffee.com/redrixgt) in your browser, only when clicked |
 | Repository and original project links | Open in your browser when clicked |
-| Start UCMIROR when I sign in | Starts in the tray at sign-in |
-| Start mirroring automatically | Starts mirroring as soon as UCMIROR launches |
+| Start UVCMirror when I sign in | Starts in the tray at sign-in |
+| Start mirroring automatically | Starts mirroring as soon as UVCMirror launches |
 | Open the log | Opens `mirror.log` in Notepad |
 
-UCMIROR never checks for updates or contacts anything over the network. New versions are on the [Releases page](https://github.com/RedrixTTV/UCMIROR/releases).
+UVCMirror never checks for updates or contacts anything over the network. New versions are on the [Releases page](https://github.com/RedrixTTV/UVCMirror/releases).
 
 ## 11. When settings apply
 
@@ -231,7 +231,7 @@ Capturing always costs a little on the game's GPU; avoiding that would mean hook
 
 ## 14. Troubleshooting
 
-**The log** (*About → Open the log*, or the tray menu) is `%LOCALAPPDATA%\UCMIROR\mirror.log`:
+**The log** (*About → Open the log*, or the tray menu) is `%LOCALAPPDATA%\UVCMirror\mirror.log`:
 
 | Log line | Means |
 | --- | --- |
@@ -261,17 +261,17 @@ Capturing always costs a little on the game's GPU; avoiding that would mean hook
 | Audio doubled | Turn off Windows' *Listen to this device* |
 | Notifications on stream | *Audio source: process* |
 
-**Resetting everything:** Exit from the tray, delete `%LOCALAPPDATA%\UCMIROR\mirror_config.json` (and `app_settings.json` for start-up options), and start UCMIROR again.
+**Resetting everything:** Exit from the tray, delete `%LOCALAPPDATA%\UVCMirror\mirror_config.json` (and `app_settings.json` for start-up options), and start UVCMirror again.
 
 ## 15. Files and building
 
 | File | Holds |
 | --- | --- |
-| `%LOCALAPPDATA%\UCMIROR\mirror_config.json` | Every mirror and audio setting ([reference](CONFIGURATION.md)) |
-| `%LOCALAPPDATA%\UCMIROR\app_settings.json` | Start at sign-in, automatic mirroring, window position |
-| `%LOCALAPPDATA%\UCMIROR\mirror.log` | What the mirror did and why |
-| `profiles\profile1-3.json` next to `UCMIROR.exe` | Saved profiles |
+| `%LOCALAPPDATA%\UVCMirror\mirror_config.json` | Every mirror and audio setting ([reference](CONFIGURATION.md)) |
+| `%LOCALAPPDATA%\UVCMirror\app_settings.json` | Start at sign-in, automatic mirroring, window position |
+| `%LOCALAPPDATA%\UVCMirror\mirror.log` | What the mirror did and why |
+| `profiles\profile1-3.json` next to `UVCMirror.exe` | Saved profiles |
 
-**Building:** install `winget install Microsoft.DotNet.SDK.9` and `winget install JRSoftware.InnoSetup`, then double-click `build.bat`. You get `dist\UCMIROR-<version>.exe` (self-contained) and `dist\UCMIROR-<version>-Setup.exe`. The version lives in `version.txt`; `bump.bat` raises it (2.0.5 → 2.1.0, and 2.9.x → 3.0.0, never 2.10.0; `bump.bat patch` and `bump.bat major` also work).
+**Building:** install `winget install Microsoft.DotNet.SDK.9` and `winget install JRSoftware.InnoSetup`, then double-click `build.bat`. You get `dist\UVCMirror-<version>.exe` (self-contained) and `dist\UVCMirror-<version>-Setup.exe`. The version lives in `version.txt`; `bump.bat` raises it (2.1.0 → 2.2.0, and 2.9.x → 3.0.0, never 2.10.0; `bump.bat patch` and `bump.bat major` also work).
 
-**Releases:** commit the new `version.txt`, then publish a release on GitHub tagged `v<version>`. The workflow builds it, signs it once SignPath is set up ([SIGNING.md](https://github.com/RedrixTTV/UCMIROR/blob/main/SIGNING.md)), and attaches the installer, the portable exe and a source zip.
+**Releases:** commit the new `version.txt`, then publish a release on GitHub tagged `v<version>`. The workflow builds it, signs it once SignPath is set up ([SIGNING.md](https://github.com/RedrixTTV/UVCMirror/blob/main/SIGNING.md)), and attaches the installer, the portable exe and a source zip.

@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// The WASAPI surface the audio bridge needs, and nothing else.

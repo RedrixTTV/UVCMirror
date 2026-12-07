@@ -2,7 +2,7 @@ using Microsoft.Win32;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// Local settings window - every render parameter the engine reads, in one place.
@@ -23,7 +23,7 @@ namespace UCMIROR;
 public sealed class SettingsForm : Form
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string RunValue = "UCMIROR";          // must match the installer's [Registry] value name
+    private const string RunValue = "UVCMirror";          // must match the installer's [Registry] value name
 
     // Layout metrics (Stage ARC: 248 px sidebar, 28/36 px page padding, 20 px card padding)
     private const int RailW = 248, PageMargin = 36, CardW = 720, CardPad = 20;
@@ -964,7 +964,7 @@ public sealed class SettingsForm : Form
         RefreshBlockTiles();
 
         NewCard("How it works");
-        Note("Block keeps the mouse off that display while UCMIROR isn't mirroring. Click it again to free the display.");
+        Note("Block keeps the mouse off that display while UVCMirror isn't mirroring. Click it again to free the display.");
         Note("At least one display always stays free, and so does the one this window is on.");
         Note("While mirroring, this is switched off and \"Keep the mouse off the target display\" "
            + "(Source & target page) decides instead.");
@@ -1009,7 +1009,7 @@ public sealed class SettingsForm : Form
     {
         string gdi = d.Name.StartsWith(@"\\.\DISPLAY", StringComparison.OrdinalIgnoreCase) ? d.Name[11..] : d.Name;
         string text = $"Display {gdi} · {d.Resolution.Replace('x', '×')}";
-        if (here) text += blocked ? " · blocked, but UCMIROR is open here" : " · UCMIROR is open here";
+        if (here) text += blocked ? " · blocked, but UVCMirror is open here" : " · UVCMirror is open here";
         else if (blocked) text += " · mouse blocked";
         return text;
     }
@@ -1083,7 +1083,7 @@ public sealed class SettingsForm : Form
         NewCard("Where they are kept");
         CardButton("Open the profiles folder", () => OpenUrl(Profiles.Dir), FlatBtn.Kind.Standard, 190);
         Note(Profiles.BesideExe
-            ? "Next to UCMIROR.exe, so they stay through updates, reinstalls and uninstalls."
+            ? "Next to UVCMirror.exe, so they stay through updates, reinstalls and uninstalls."
             : "The program folder can't be written to, so they're kept with your settings instead.");
         Note(Profiles.Dir);
         EndCard();
@@ -1200,7 +1200,7 @@ public sealed class SettingsForm : Form
         Note($"Based on {AppInfo.UpstreamName} by {AppInfo.UpstreamAuthor}, MIT licensed.");
         _cy += 6;
         CardButton("Buy me a coffee", () => OpenUrl(AppInfo.SupportUrl), FlatBtn.Kind.Standard, 170);
-        Note("If UCMIROR is useful to you, you can support it here. Opens your browser.");
+        Note("If UVCMirror is useful to you, you can support it here. Opens your browser.");
         var repo = new LinkLabel
         {
             Text = AppInfo.RepoUrl.Replace("https://", ""),
@@ -1227,7 +1227,7 @@ public sealed class SettingsForm : Form
         // which was deleted with the HTTP agent in v1.5.5 - and they went with it, leaving the
         // app able to start at sign-in with no way to see or change that from inside it.
         NewCard("Startup", "");
-        ToggleRow("Start UCMIROR when I sign in", IsLoginAutostart(),
+        ToggleRow("Start UVCMirror when I sign in", IsLoginAutostart(),
                   SetLoginAutostart, Persist.Nothing);
         Note("Opens quietly in the tray when you sign in.");
         ToggleRow("Start mirroring automatically when the app launches", _app.AutostartMirror,

@@ -1,11 +1,11 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// Writes dwm.exe's memory to the log: RAM, and GPU memory (dedicated and shared) as Task
-/// Manager counts it, from the same "GPU Process Memory" counters. UCMIROR's own GPU memory is
+/// Manager counts it, from the same "GPU Process Memory" counters. UVCMirror's own GPU memory is
 /// logged beside it. This is how to tell, from the log alone, whether dwm.exe gives memory back
 /// when mirroring stops or restarts:
 ///   - it drops back after "2 s after the session released everything": Windows was holding the
@@ -48,7 +48,7 @@ internal static class DwmMemory
                 var (ded, shr) = GpuMemory(dwm.Id);
                 var (myDed, myShr) = GpuMemory(Environment.ProcessId);
                 log($"dwm.exe memory ({when}): RAM {Mb(ram)}, GPU dedicated {Mb(ded)}, "
-                  + $"GPU shared {Mb(shr)}.  UCMIROR's own GPU memory: dedicated {Mb(myDed)}, "
+                  + $"GPU shared {Mb(shr)}.  UVCMirror's own GPU memory: dedicated {Mb(myDed)}, "
                   + $"shared {Mb(myShr)}.");
             }
             finally

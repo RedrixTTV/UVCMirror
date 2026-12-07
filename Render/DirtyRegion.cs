@@ -1,4 +1,4 @@
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// An integer pixel rectangle, right/bottom exclusive. Used for the areas of a frame that

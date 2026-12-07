@@ -5,7 +5,7 @@ using Vortice.DXGI;
 using static Vortice.Direct3D11.D3D11;
 using static Vortice.DXGI.DXGI;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>One enumerated display (for the GUI drop-downs).</summary>
 public sealed class DisplayInfo
@@ -564,7 +564,7 @@ public sealed class MirrorEngine
 
         ApplyGpuPreference(cfg);
 
-        Log("UCMIROR render started.");
+        Log("UVCMirror render started.");
 
         var factory = CreateDXGIFactory2<IDXGIFactory2>(false);
 
@@ -842,7 +842,7 @@ public sealed class MirrorEngine
         {
         DwmMemory.LogNow(Log, "session starting, before the mirror's window exists");
         Log("Step: creating window...");
-        var window = new Win32Window("UCMIROR", x, y, winW, winH, cfg.NoRedirectionSurface);
+        var window = new Win32Window("UVCMirror", x, y, winW, winH, cfg.NoRedirectionSurface);
         windowForCleanup = window;
         Log("Step: creating renderer/swap chain...");
         Renderer renderer;
@@ -858,7 +858,7 @@ public sealed class MirrorEngine
             Log($"  The swap chain could not use a window without a redirection surface ({ex.Message}); "
               + "creating the window normally instead.");
             window.Destroy();
-            window = new Win32Window("UCMIROR", x, y, winW, winH);
+            window = new Win32Window("UVCMirror", x, y, winW, winH);
             windowForCleanup = window;
             renderer = new Renderer(factory, device, context, window.Hwnd, outW, outH,
                                     cfg.OutputBitDepth, exactSize, cfg.PartialRedraw);

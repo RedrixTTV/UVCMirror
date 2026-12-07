@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// Every display that is part of the Windows desktop, from Windows' own monitor list

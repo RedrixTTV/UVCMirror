@@ -5,7 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// The handful of controls WinForms does not provide in a Windows 11 look: a rounded card, a
@@ -549,7 +549,7 @@ internal sealed class StatusPill : Control
 }
 
 /// <summary>
-/// The app's logo in the sidebar: the same white wireframe monitor as UCMIROR.exe's icon on the
+/// The app's logo in the sidebar: the same white wireframe monitor as UVCMirror.exe's icon on the
 /// taskbar (Assets/make_icon.py, draw_monitor) - a rounded landscape screen, a short neck and a
 /// foot with round ends - drawn as vectors at the control's size. Like the icon it has a thin
 /// dark edge round the white, which disappears on the dark sidebar and keeps the outline

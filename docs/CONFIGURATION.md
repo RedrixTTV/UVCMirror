@@ -1,6 +1,6 @@
 # Configuration reference
 
-Every setting UCMIROR stores lives in **`%LOCALAPPDATA%\UCMIROR\mirror_config.json`**.
+Every setting UVCMirror stores lives in **`%LOCALAPPDATA%\UVCMirror\mirror_config.json`**.
 The settings window writes it for you, so there's normally no reason to open it, but it's plain
 JSON and can be edited by hand. A key that's missing takes its default.
 

@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// App level (app_settings.json) - deliberately SEPARATE from mirror_config.json, which holds

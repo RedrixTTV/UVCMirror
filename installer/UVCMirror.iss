@@ -1,29 +1,34 @@
-; UCMIROR (Universal Capture Mirror) installer (Inno Setup 6)
+; UVCMirror installer (Inno Setup 6)
 ; Built by build.bat after "dotnet publish" has filled ..\publish
 
-#define AppName "UCMIROR"
-#define AppFullName "Universal Capture Mirror"
+#define AppName "UVCMirror"
+#define AppFullName "Capture card mirror"
 #ifndef AppVersion
-  ; Same source as the app: version.txt next to UCMIROR.csproj.
+  ; Same source as the app: version.txt next to UVCMirror.csproj.
   #define VersionFile FileOpen(ExtractFilePath(RemoveBackslash(SourcePath)) + "version.txt")
   #define AppVersion Trim(FileRead(VersionFile))
   #expr FileClose(VersionFile)
 #endif
-#define AppExe "UCMIROR.exe"
+#define AppExe "UVCMirror.exe"
 #define AppPublisher "Redrix"
-#define AppURL "https://github.com/RedrixTTV/UCMIROR"
+#define AppURL "https://github.com/RedrixTTV/UVCMirror"
 ; Never change this GUID: it is how a new installer recognises an existing install.
-#define AppGuid "495461F9-B579-4BC6-A8F2-9A6F4EF0D1FB"
-; Before 1.24.0 this app was called Redrix Mirror. Setup removes those installs - the Program
-; Files one (1.22.0-1.23.0) and the per-user one (up to 1.21.0) - so only UCMIROR is left.
-; Their settings are moved into %LocalAppData%\UCMIROR by this setup (CleanRemnants) and,
-; for the portable exe, by the app itself on its first start.
+#define AppGuid "416DB10C-7A50-4AC3-91E7-9B41637A5CF2"
+; Earlier names of this app, whose installs setup removes so only UVCMirror is left:
+;  - UCMIROR (1.24.0-2.0.x), installed in Program Files\UCMIROR;
+;  - Redrix Mirror: the Program Files install (1.22.0-1.23.0) and the per-user one (up to 1.21.0).
+; Their settings are moved into %LocalAppData%\UVCMirror and UCMIROR's saved profiles into
+; {app}\profiles by this setup (CleanRemnants); for the portable exe the app itself does it
+; on its first start.
+#define UcmirorGuid "495461F9-B579-4BC6-A8F2-9A6F4EF0D1FB"
 #define OldGuid "A0275220-C650-42A8-8D21-A1528BF3225D"
 #define OldPerUserGuid "5E1B7C92-3A64-4D08-9F2B-7C6A1E4D8B30"
+#define UcmirorExe "UCMIROR.exe"
 #define OldExe "RedrixMirror.exe"
-; Same Run value the app's "Start UCMIROR when I sign in" setting writes.
+; Same Run value the app's "Start UVCMirror when I sign in" setting writes.
 #define RunKey "Software\Microsoft\Windows\CurrentVersion\Run"
-#define RunValue "UCMIROR"
+#define RunValue "UVCMirror"
+#define UcmirorRunValue "UCMIROR"
 #define OldRunValue "RedrixMirror"
 
 [Setup]
@@ -57,7 +62,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.19041
 ; Setup closes the running app before replacing it, and reopens it after an update.
-AppMutex=UCMIROR.SingleInstance.Mutex
+AppMutex=UVCMirror.SingleInstance.Mutex
 CloseApplications=force
 RestartApplications=yes
 SetupIconFile=..\Assets\app.ico
@@ -87,13 +92,13 @@ Name: "startup";       Description: "Start {#AppName} when you &sign in (in the 
 ; The app. The build's own default_config.json is left out: the starting config below is the
 ; one an install uses.
 Source: "..\publish\*"; Excludes: "default_config.json,mirror_config.json"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-; Starting settings for a first run, copied into %LocalAppData%\UCMIROR by the app if you have
+; Starting settings for a first run, copied into %LocalAppData%\UVCMirror by the app if you have
 ; no settings there yet. Named default_config.json so it can never be mistaken for - or left
 ; behind as - a second set of real settings in Program Files.
 Source: "default_config\mirror_config.json"; DestDir: "{app}"; DestName: "default_config.json"; Flags: ignoreversion
 
 [Dirs]
-; Saved profiles (Settings > Profile) live next to UCMIROR.exe so they outlive updates,
+; Saved profiles (Settings > Profile) live next to UVCMirror.exe so they outlive updates,
 ; reinstalls and uninstalls. Program Files is read-only for a normal user, so this one folder is
 ; made writable for users; and it is never removed on uninstall - the profiles are yours.
 Name: "{app}\profiles"; Permissions: users-modify; Flags: uninsneveruninstall
@@ -105,7 +110,7 @@ Name: "{group}\Uninstall {#AppName}"; Filename: "{uninstallexe}"; Tasks: startme
 Name: "{autodesktop}\{#AppName}";     Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Registry]
-; Same value the app's "Start UCMIROR when I sign in" setting uses, so the two stay in step.
+; Same value the app's "Start UVCMirror when I sign in" setting uses, so the two stay in step.
 Root: HKCU; Subkey: "{#RunKey}"; ValueType: string; ValueName: "{#RunValue}"; \
   ValueData: """{app}\{#AppExe}"""; Flags: uninsdeletevalue; Tasks: startup
 
@@ -118,14 +123,17 @@ var
   // installer or by the app's own setting. The Run value is the one source of truth for it.
   StartedAtSignIn: Boolean;
   StartupTaskSynced: Boolean;
+  // Where UCMIROR was installed, read before its uninstaller runs: its profiles stay there.
+  UcmirorDir: String;
 
 function InitializeSetup: Boolean;
 var
   Installed: String;
 begin
   Result := True;
-  // Under either name: a Redrix Mirror that started at sign-in carries on doing so as UCMIROR.
+  // Under any name: a UCMIROR or Redrix Mirror that started at sign-in carries on as UVCMirror.
   StartedAtSignIn := RegValueExists(HKCU, '{#RunKey}', '{#RunValue}') or
+                     RegValueExists(HKCU, '{#RunKey}', '{#UcmirorRunValue}') or
                      RegValueExists(HKCU, '{#RunKey}', '{#OldRunValue}');
   if RegQueryStringValue(HKLM, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{{#AppGuid}}_is1', 'DisplayVersion', Installed) or
      RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{{#AppGuid}}_is1', 'DisplayVersion', Installed) then
@@ -160,16 +168,29 @@ begin
   end;
 end;
 
-// Remove Redrix Mirror (this app's old name), so the two never run side by side. Its
-// uninstallers remove only the program folder and shortcuts; its settings in
-// %LocalAppData%\RedrixMirror are kept, and the app copies them over on its first start.
+// Where an install keeps its program files, from its uninstall entry ('' if it isn't there).
+function InstallDirOf(Root: Integer; Guid: String): String;
+begin
+  if not RegQueryStringValue(Root, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{' + Guid + '}_is1', 'InstallLocation', Result) then
+    Result := '';
+  Result := RemoveBackslashUnlessRoot(Result);
+end;
+
+// Remove UCMIROR and Redrix Mirror (this app's old names), so they never run side by side
+// with it. Their uninstallers remove only the program files and shortcuts: settings and saved
+// profiles stay, and CleanRemnants moves them over after this install.
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   ResultCode: Integer;
 begin
   Result := '';
-  // A running Redrix Mirror would hold its files open; it is being replaced, so close it.
+  UcmirorDir := InstallDirOf(HKLM, '{#UcmirorGuid}');
+  if UcmirorDir = '' then UcmirorDir := InstallDirOf(HKCU, '{#UcmirorGuid}');
+  // A running older copy would hold its files open; it is being replaced, so close it.
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM {#UcmirorExe}', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM {#OldExe}', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  RemoveOld(HKLM, '{#UcmirorGuid}');
+  RemoveOld(HKCU, '{#UcmirorGuid}');
   RemoveOld(HKLM, '{#OldGuid}');
   RemoveOld(HKCU, '{#OldGuid}');
   RemoveOld(HKCU, '{#OldPerUserGuid}');
@@ -187,6 +208,32 @@ begin
   if not FileExists(Dst) then
     if not FileCopy(Src, Dst, True) then Exit;   // keep the old copy if it could not be moved
   DeleteFile(Src);
+end;
+
+// Move saved profiles (profile*.json) from one folder into this install's profiles folder:
+// copied only where that slot is still free here, then the old copy is deleted. The old folder
+// goes too once it is empty.
+procedure MoveProfiles(FromDir: String);
+var
+  F: TFindRec;
+  Dst: String;
+begin
+  if not DirExists(FromDir) then Exit;
+  ForceDirectories(ExpandConstant('{app}\profiles'));
+  if FindFirst(AddBackslash(FromDir) + 'profile*.json', F) then
+  try
+    repeat
+      if (F.Attributes and FILE_ATTRIBUTE_DIRECTORY) = 0 then
+      begin
+        Dst := ExpandConstant('{app}\profiles\') + F.Name;
+        if FileExists(Dst) or FileCopy(AddBackslash(FromDir) + F.Name, Dst, True) then
+          DeleteFile(AddBackslash(FromDir) + F.Name);
+      end;
+    until not FindNext(F);
+  finally
+    FindClose(F);
+  end;
+  RemoveDir(FromDir);
 end;
 
 // Delete files matching a pattern in one folder (no subfolders).
@@ -207,10 +254,11 @@ end;
 
 // Remnants of earlier installs that worked differently:
 //  - settings beside the exe (before 1.13, and the starting config 1.22-1.24 put in Program Files);
+//  - %LocalAppData%\UCMIROR (1.24.0-2.0.x) and the profiles UCMIROR left in its program folder;
 //  - %LocalAppData%\RedrixMirror: the settings folder of 1.13-1.23, and the program folder of
 //    the old script installs, which had no uninstaller;
 //  - shortcuts the old script installs created, which point at a program that is gone.
-// Settings are moved into %LocalAppData%\UCMIROR first; nothing in it is ever overwritten.
+// Settings are moved into %LocalAppData%\UVCMirror first; nothing in it is ever overwritten.
 procedure CleanRemnants;
 var
   Old: String;
@@ -220,6 +268,24 @@ begin
   MoveSetting(ExpandConstant('{app}'), 'mirror_config.json');
   MoveSetting(ExpandConstant('{app}'), 'app_settings.json');
   DeleteMatching(ExpandConstant('{app}'), 'mirror*.log*');
+
+  // UCMIROR 1.24.0-2.0.x: its settings folder (with profiles, if they were kept there) and the
+  // profiles its uninstaller left in its program folder, which is then removed if empty.
+  Old := ExpandConstant('{localappdata}\UCMIROR');
+  if DirExists(Old) then
+  begin
+    MoveSetting(Old, 'mirror_config.json');
+    MoveSetting(Old, 'app_settings.json');
+    MoveProfiles(Old + '\profiles');
+    if not FileExists(Old + '\mirror_config.json') and not FileExists(Old + '\app_settings.json')
+       and not DirExists(Old + '\profiles') then
+      DelTree(Old, True, True, True);
+  end;
+  if (UcmirorDir <> '') and (CompareText(UcmirorDir, ExpandConstant('{app}')) <> 0) then
+  begin
+    MoveProfiles(UcmirorDir + '\profiles');
+    RemoveDir(UcmirorDir);
+  end;
 
   Old := ExpandConstant('{localappdata}\RedrixMirror');
   if DirExists(Old) then
@@ -246,7 +312,8 @@ procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep <> ssPostInstall then Exit;
   CleanRemnants;
-  // The old name's entry is never wanted any more; the new one below takes its place.
+  // The old names' entries are never wanted any more; the new one below takes their place.
+  RegDeleteValue(HKCU, '{#RunKey}', '{#UcmirorRunValue}');
   RegDeleteValue(HKCU, '{#RunKey}', '{#OldRunValue}');
   if WizardSilent then
   begin

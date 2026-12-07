@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// Keeps the mouse cursor off one or more screen rectangles - the mirror's target display

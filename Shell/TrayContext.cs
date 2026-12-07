@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// Tray host: the app starts at sign-in and idles in the tray. "Start mirroring" begins
@@ -41,7 +41,7 @@ public sealed class TrayContext : ApplicationContext
         _baseDir = AppContext.BaseDirectory;
         // Bring forward anything an older version left beside the executable, before anything
         // reads a default and writes it back over the top.
-        UserData.MigrateFromRedrixMirror();   // settings and sign-in start from before the rename
+        UserData.MigrateFromOldNames();   // settings and sign-in start from before the rename
         UserData.MigrateFromAppFolder();
         _appSettingsPath = UserData.AppSettings;
         _app = AppSettings.Load(_appSettingsPath);
@@ -82,7 +82,7 @@ public sealed class TrayContext : ApplicationContext
         _tray = new NotifyIcon
         {
             Icon = _iconIdle,
-            Text = "UCMIROR",
+            Text = "UVCMirror",
             Visible = true,
             ContextMenuStrip = menu,
         };
@@ -140,7 +140,7 @@ public sealed class TrayContext : ApplicationContext
             var err = _engine.Preflight();
             if (err != null)
             {
-                _tray.ShowBalloonTip(4000, "UCMIROR", err + ".", ToolTipIcon.Warning);
+                _tray.ShowBalloonTip(4000, "UVCMirror", err + ".", ToolTipIcon.Warning);
                 RefreshUi();
                 return;
             }
@@ -264,7 +264,7 @@ public sealed class TrayContext : ApplicationContext
     {
         if (!MirrorConfig.TryLoad(_engine.ConfigPath, out var cfg))
         {
-            _tray.ShowBalloonTip(4000, "UCMIROR", "The settings file could not be read just now. Try again.", ToolTipIcon.Warning);
+            _tray.ShowBalloonTip(4000, "UVCMirror", "The settings file could not be read just now. Try again.", ToolTipIcon.Warning);
             return;
         }
         change(cfg);
@@ -276,7 +276,7 @@ public sealed class TrayContext : ApplicationContext
             _engine.Stop();
             var err = _engine.Preflight();
             if (err == null) _engine.Start();
-            else _tray.ShowBalloonTip(4000, "UCMIROR", err + ".", ToolTipIcon.Warning);
+            else _tray.ShowBalloonTip(4000, "UVCMirror", err + ".", ToolTipIcon.Warning);
         }
 
         // An open settings window holds its own copy of the config and would write it back over
@@ -309,8 +309,8 @@ public sealed class TrayContext : ApplicationContext
         // carries the measured present rate rather than a bind address nothing listens on.
         double fps = running ? _engine.CurrentFps : 0;
         _tray.Text = running
-            ? $"UCMIROR — running\n{(fps > 0 ? fps.ToString("0.#") + " fps" : "starting…")}"
-            : "UCMIROR — idle";
+            ? $"UVCMirror — running\n{(fps > 0 ? fps.ToString("0.#") + " fps" : "starting…")}"
+            : "UVCMirror — idle";
         // Orange is the state worth having: mirroring is switched on but nothing is actually
         // reaching the target - a session still starting up, or one that lost its capture
         // source and is recovering. Previously that looked exactly like a healthy green.

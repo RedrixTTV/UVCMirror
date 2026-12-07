@@ -6,7 +6,7 @@ using Vortice.DXGI;
 using Vortice.D3DCompiler;
 using Vortice.Mathematics;
 
-namespace UCMIROR;
+namespace UVCMirror;
 
 /// <summary>
 /// Swap chain + shader pipeline. Draws the mirrored (and optionally tone mapped) source into
