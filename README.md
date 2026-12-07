@@ -4,7 +4,7 @@
 [![Latest release](https://img.shields.io/github/v/release/RedrixTTV/UVCMirror?label=download)](https://github.com/RedrixTTV/UVCMirror/releases/latest)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-**UVCMirror** (formerly called UCMIROR) is a free, open-source Windows tray app for **dual-PC streaming**. It mirrors a monitor, or just your game window, to an **HDMI capture card**, with proper **HDR → SDR tone mapping** (no more grey, washed-out stream), the mouse kept off the capture display, and the **game's own audio** sent to the card's HDMI audio. A lighter alternative to duplicating your display or running the OBS Fullscreen Projector on the gaming PC. The name comes from **UVC** (USB Video Class), the standard USB capture cards use.
+**UVCMirror** is a free, open-source Windows tray app for **dual-PC streaming**. It mirrors a monitor, or just your game window, to an **HDMI capture card**, with proper **HDR → SDR tone mapping** (no more grey, washed-out stream), the mouse kept off the capture display, and the **game's own audio** sent to the card's HDMI audio. A lighter alternative to duplicating your display or running the OBS Fullscreen Projector on the gaming PC. The name comes from **UVC** (USB Video Class), the standard USB capture cards use.
 
 ![UVCMirror's Source & target page](docs/images/source.png)
 
